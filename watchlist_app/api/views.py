@@ -288,7 +288,8 @@ class WatchListGV(generics.ListAPIView):
 
 class WatchListAV(APIView):
 
-    permission_classes = [IsReviewUserOrReadOnly]
+    # permission_classes = [IsReviewUserOrReadOnly]
+    permission_classes = [IsAdminORReadOnly]
 
     def get(self,request):
         movies = WhatchList.objects.all()

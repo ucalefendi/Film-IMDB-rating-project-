@@ -20,9 +20,9 @@ class ReviewSerializer(serializers.ModelSerializer):
 ## this lines about MODEL SERIALIZER
 class WatchListSerializer(serializers.ModelSerializer):
     # reviews = ReviewSerializer(many=True,read_only=True)
-    platform = serializers.CharField(source='platform.name')
 
-    
+    # print("WATCHLIST SERIALIZER LOADED>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>")
+    platform_name = serializers.ReadOnlyField(source='platform.name')
 
     class Meta:
         model = WhatchList
